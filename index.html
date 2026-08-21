@@ -1,33 +1,235 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Construindo o Futuro da IA</title>
+    <meta
+        name="description"
+        content="Quiz interativo sobre Inteligência Artificial"
+    >
+
+    <title>Desafio do Futuro da IA</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="container">
+    <main class="app">
 
-        <div class="card">
+        <!-- TELA INICIAL -->
 
-            <h1>Construindo o Futuro da IA 🤖</h1>
+        <section id="tela-inicial" class="tela tela-inicial">
 
-            <p id="pergunta"></p>
+            <div class="icone">🤖</div>
 
-            <div id="alternativas"></div>
+            <span class="tag">DESAFIO INTERATIVO</span>
 
-            <div id="resultado"></div>
+            <h1>
+                Construindo o
+                <span>Futuro da IA</span>
+            </h1>
 
-        </div>
+            <p class="descricao">
+                Descubra como você pensa sobre Inteligência Artificial
+                e teste seus conhecimentos em um desafio rápido e divertido.
+            </p>
+
+            <div class="informacoes">
+
+                <div class="info">
+                    <strong>8</strong>
+                    <span>Perguntas</span>
+                </div>
+
+                <div class="linha"></div>
+
+                <div class="info">
+                    <strong>⭐</strong>
+                    <span>Pontuação</span>
+                </div>
+
+                <div class="linha"></div>
+
+                <div class="info">
+                    <strong>💡</strong>
+                    <span>Aprendizado</span>
+                </div>
+
+            </div>
+
+            <button id="botao-iniciar" class="botao principal">
+                Começar desafio 🚀
+            </button>
+
+        </section>
+
+
+        <!-- TELA DO QUIZ -->
+
+        <section id="tela-quiz" class="tela escondida">
+
+            <header class="cabecalho">
+
+                <div>
+                    <span class="mini-titulo">
+                        DESAFIO DA IA
+                    </span>
+
+                    <h2 id="numero-pergunta">
+                        Pergunta 1
+                    </h2>
+                </div>
+
+                <div class="pontuacao">
+                    ⭐ <span id="pontuacao">0</span>
+                </div>
+
+            </header>
+
+
+            <!-- BARRA DE PROGRESSO -->
+
+            <div class="progresso-container">
+
+                <div
+                    id="barra-progresso"
+                    class="barra-progresso">
+                </div>
+
+            </div>
+
+
+            <div class="contador">
+                <span id="pergunta-atual">1</span>
+                de
+                <span id="total-perguntas">8</span>
+            </div>
+
+
+            <!-- PERGUNTA -->
+
+            <div class="pergunta-container">
+
+                <div class="numero-circulo">
+                    ?
+                </div>
+
+                <h3 id="pergunta">
+                    Pergunta aqui
+                </h3>
+
+            </div>
+
+
+            <!-- ALTERNATIVAS -->
+
+            <div id="alternativas" class="alternativas">
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div
+                id="feedback"
+                class="feedback escondido">
+            </div>
+
+
+            <!-- BOTÃO PRÓXIMO -->
+
+            <button
+                id="botao-proximo"
+                class="botao principal escondido">
+
+                Próxima pergunta →
+
+            </button>
+
+        </section>
+
+
+        <!-- TELA DE RESULTADO -->
+
+        <section
+            id="tela-resultado"
+            class="tela tela-resultado escondida">
+
+            <div id="emoji-resultado" class="emoji-resultado">
+                🏆
+            </div>
+
+            <span class="tag">
+                DESAFIO FINALIZADO
+            </span>
+
+            <h1 id="titulo-resultado">
+                Excelente!
+            </h1>
+
+            <p id="mensagem-resultado">
+                Você terminou o desafio.
+            </p>
+
+
+            <div class="resultado-card">
+
+                <div class="resultado-numero">
+                    <span id="pontuacao-final">0</span>
+                    <small>/ 8</small>
+                </div>
+
+                <p>
+                    respostas corretas
+                </p>
+
+            </div>
+
+
+            <div class="estatisticas">
+
+                <div>
+                    <strong id="acertos">0</strong>
+                    <span>Acertos</span>
+                </div>
+
+                <div>
+                    <strong id="erros">0</strong>
+                    <span>Erros</span>
+                </div>
+
+                <div>
+                    <strong id="porcentagem">0%</strong>
+                    <span>Aproveitamento</span>
+                </div>
+
+            </div>
+
+
+            <button
+                id="botao-reiniciar"
+                class="botao principal">
+
+                🔄 Jogar novamente
+
+            </button>
+
+        </section>
 
     </main>
+
+
+    <footer>
+        <p>
+            Projeto educacional • JavaScript + HTML + CSS
+        </p>
+    </footer>
+
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
