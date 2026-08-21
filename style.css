@@ -1,130 +1,672 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+// =========================================
+// ELEMENTOS DO HTML
+// =========================================
+
+const telaInicial =
+    document.querySelector("#tela-inicial");
+
+const telaQuiz =
+    document.querySelector("#tela-quiz");
+
+const telaResultado =
+    document.querySelector("#tela-resultado");
+
+
+const botaoIniciar =
+    document.querySelector("#botao-iniciar");
+
+const botaoProximo =
+    document.querySelector("#botao-proximo");
+
+const botaoReiniciar =
+    document.querySelector("#botao-reiniciar");
+
+
+const perguntaElemento =
+    document.querySelector("#pergunta");
+
+const alternativasElemento =
+    document.querySelector("#alternativas");
+
+
+const numeroPerguntaElemento =
+    document.querySelector("#numero-pergunta");
+
+const perguntaAtualElemento =
+    document.querySelector("#pergunta-atual");
+
+const totalPerguntasElemento =
+    document.querySelector("#total-perguntas");
+
+
+const barraProgresso =
+    document.querySelector("#barra-progresso");
+
+
+const pontuacaoElemento =
+    document.querySelector("#pontuacao");
+
+
+const feedbackElemento =
+    document.querySelector("#feedback");
+
+
+const pontuacaoFinal =
+    document.querySelector("#pontuacao-final");
+
+const acertosElemento =
+    document.querySelector("#acertos");
+
+const errosElemento =
+    document.querySelector("#erros");
+
+const porcentagemElemento =
+    document.querySelector("#porcentagem");
+
+
+const tituloResultado =
+    document.querySelector("#titulo-resultado");
+
+const mensagemResultado =
+    document.querySelector("#mensagem-resultado");
+
+const emojiResultado =
+    document.querySelector("#emoji-resultado");
+
+
+// =========================================
+// BANCO DE PERGUNTAS
+// =========================================
+
+const perguntas = [
+
+    {
+        pergunta:
+            "O que é Inteligência Artificial?",
+
+        alternativas: [
+            "Uma tecnologia capaz de realizar tarefas que normalmente exigiriam inteligência humana.",
+            "Um tipo de computador que funciona sem eletricidade.",
+            "Um programa usado somente para criar jogos.",
+            "Uma rede social para conversar com robôs."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "A Inteligência Artificial permite que sistemas realizem tarefas como reconhecer padrões, gerar textos e analisar informações."
+    },
+
+
+    {
+        pergunta:
+            "Qual é uma boa prática ao utilizar uma IA generativa?",
+
+        alternativas: [
+            "Conferir as informações geradas antes de utilizá-las.",
+            "Aceitar todas as respostas automaticamente.",
+            "Nunca fazer perguntas para a IA.",
+            "Compartilhar senhas para obter respostas melhores."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "Modelos de IA podem cometer erros. Por isso, verificar as informações é uma prática importante."
+    },
+
+
+    {
+        pergunta:
+            "O que podemos fazer com JavaScript em uma página web?",
+
+        alternativas: [
+            "Criar interações e modificar elementos da página.",
+            "Somente alterar a cor do computador.",
+            "Instalar componentes físicos no computador.",
+            "Substituir completamente o HTML."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "JavaScript pode acessar e modificar o DOM, criando páginas interativas."
+    },
+
+
+    {
+        pergunta:
+            "O que é um objeto em JavaScript?",
+
+        alternativas: [
+            "Uma estrutura que pode armazenar propriedades e informações.",
+            "Um arquivo de imagem.",
+            "Uma tag obrigatória do HTML.",
+            "Um tipo de navegador."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "Objetos permitem organizar informações relacionadas usando propriedades e valores."
+    },
+
+
+    {
+        pergunta:
+            "Para que serve o método addEventListener()?",
+
+        alternativas: [
+            "Para reagir a eventos, como cliques do usuário.",
+            "Para criar arquivos no computador.",
+            "Para apagar o navegador.",
+            "Para instalar JavaScript."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "addEventListener permite executar uma função quando determinado evento acontece."
+    },
+
+
+    {
+        pergunta:
+            "Qual método podemos utilizar para buscar um elemento pelo seu ID?",
+
+        alternativas: [
+            "document.querySelector()",
+            "document.apagar()",
+            "document.criarElemento()",
+            "document.buscarImagem()"
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "querySelector() pode localizar elementos usando seletores CSS, incluindo IDs."
+    },
+
+
+    {
+        pergunta:
+            "Para que podemos utilizar um loop for?",
+
+        alternativas: [
+            "Para repetir uma ação várias vezes.",
+            "Para desligar o computador.",
+            "Para criar somente imagens.",
+            "Para substituir o CSS."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "O for é muito útil quando precisamos executar uma ação para cada item de uma lista."
+    },
+
+
+    {
+        pergunta:
+            "Qual atitude demonstra um uso responsável da IA?",
+
+        alternativas: [
+            "Usar a IA como apoio e analisar criticamente suas respostas.",
+            "Copiar qualquer resposta sem verificar.",
+            "Fornecer dados pessoais desnecessários.",
+            "Utilizar IA para espalhar informações falsas."
+        ],
+
+        correta: 0,
+
+        explicacao:
+            "A IA pode ser uma ferramenta poderosa, mas o pensamento crítico continua sendo fundamental."
+    }
+
+];
+
+
+// =========================================
+// VARIÁVEIS DO JOGO
+// =========================================
+
+let perguntaAtual = 0;
+
+let pontuacao = 0;
+
+let respondeu = false;
+
+
+// =========================================
+// INICIALIZAÇÃO
+// =========================================
+
+totalPerguntasElemento.textContent =
+    perguntas.length;
+
+
+// =========================================
+// COMEÇAR O JOGO
+// =========================================
+
+botaoIniciar.addEventListener(
+    "click",
+    iniciarJogo
+);
+
+
+function iniciarJogo() {
+
+    perguntaAtual = 0;
+
+    pontuacao = 0;
+
+    respondeu = false;
+
+    pontuacaoElemento.textContent = "0";
+
+    telaInicial.classList.add("escondido");
+
+    telaResultado.classList.add("escondido");
+
+    telaQuiz.classList.remove("escondido");
+
+    mostraPergunta();
+
 }
 
-:root {
-    --cor-fundo: #0f172a;
-    --cor-card: #1e293b;
-    --cor-principal: #38bdf8;
-    --cor-secundaria: #818cf8;
-    --cor-texto: #f8fafc;
-    --cor-botao: #334155;
-    --cor-hover: #475569;
-    --cor-sucesso: #22c55e;
+
+// =========================================
+// MOSTRAR PERGUNTA
+// =========================================
+
+function mostraPergunta() {
+
+    respondeu = false;
+
+    const pergunta =
+        perguntas[perguntaAtual];
+
+
+    // Número da pergunta
+
+    numeroPerguntaElemento.textContent =
+        `Pergunta ${perguntaAtual + 1}`;
+
+
+    perguntaAtualElemento.textContent =
+        perguntaAtual + 1;
+
+
+    // Atualiza barra de progresso
+
+    const progresso =
+        ((perguntaAtual) / perguntas.length) * 100;
+
+    barraProgresso.style.width =
+        `${progresso}%`;
+
+
+    // Coloca a pergunta na tela
+
+    perguntaElemento.textContent =
+        pergunta.pergunta;
+
+
+    // Limpa alternativas anteriores
+
+    alternativasElemento.innerHTML = "";
+
+
+    // Esconde feedback
+
+    feedbackElemento.classList.add("escondido");
+
+    feedbackElemento.innerHTML = "";
+
+
+    // Esconde botão próximo
+
+    botaoProximo.classList.add("escondido");
+
+
+    // Cria as alternativas
+
+    for (
+        let i = 0;
+        i < pergunta.alternativas.length;
+        i++
+    ) {
+
+        criaBotaoAlternativa(
+            pergunta.alternativas[i],
+            i
+        );
+
+    }
+
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(
-        135deg,
-        var(--cor-fundo),
-        #312e81
+
+// =========================================
+// CRIAR BOTÃO
+// =========================================
+
+function criaBotaoAlternativa(
+    texto,
+    indice
+) {
+
+    const botao =
+        document.createElement("button");
+
+
+    botao.classList.add("alternativa");
+
+
+    const letra =
+        String.fromCharCode(65 + indice);
+
+
+    botao.innerHTML = `
+        <span class="letra">
+            ${letra}
+        </span>
+
+        ${texto}
+    `;
+
+
+    botao.addEventListener(
+        "click",
+        function () {
+
+            verificaResposta(
+                indice,
+                botao
+            );
+
+        }
     );
 
-    min-height: 100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    alternativasElemento.appendChild(
+        botao
+    );
 
-    color: var(--cor-texto);
 }
 
-.container {
-    width: 100%;
-    max-width: 700px;
-    padding: 20px;
-}
 
-.card {
-    background-color: var(--cor-card);
+// =========================================
+// VERIFICAR RESPOSTA
+// =========================================
 
-    padding: 40px;
+function verificaResposta(
+    indice,
+    botaoSelecionado
+) {
 
-    border-radius: 20px;
-
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-
-    text-align: center;
-}
-
-h1 {
-    color: var(--cor-principal);
-
-    margin-bottom: 30px;
-}
-
-#pergunta {
-    font-size: 22px;
-
-    line-height: 1.5;
-
-    margin-bottom: 30px;
-}
-
-#alternativas {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 15px;
-}
-
-.botao-alternativa {
-    width: 100%;
-
-    padding: 15px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    background-color: var(--cor-botao);
-
-    color: var(--cor-texto);
-
-    font-size: 16px;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.botao-alternativa:hover {
-    background-color: var(--cor-hover);
-
-    transform: scale(1.02);
-}
-
-#resultado {
-    margin-top: 30px;
-
-    font-size: 20px;
-
-    font-weight: bold;
-
-    color: var(--cor-sucesso);
-
-    line-height: 1.6;
-}
-
-.esconder {
-    display: none;
-}
-
-@media (max-width: 600px) {
-
-    .card {
-        padding: 25px;
+    if (respondeu) {
+        return;
     }
 
-    h1 {
-        font-size: 25px;
+
+    respondeu = true;
+
+
+    const pergunta =
+        perguntas[perguntaAtual];
+
+
+    const botoes =
+        document.querySelectorAll(
+            ".alternativa"
+        );
+
+
+    // Desativa todos os botões
+
+    botoes.forEach(
+        function (botao) {
+
+            botao.disabled = true;
+
+        }
+    );
+
+
+    // Verifica se acertou
+
+    if (indice === pergunta.correta) {
+
+        pontuacao++;
+
+        pontuacaoElemento.textContent =
+            pontuacao;
+
+
+        botaoSelecionado.classList.add(
+            "correta"
+        );
+
+
+        mostraFeedback(
+            true,
+            pergunta.explicacao
+        );
+
+    } else {
+
+        botaoSelecionado.classList.add(
+            "errada"
+        );
+
+
+        botoes[
+            pergunta.correta
+        ].classList.add("correta");
+
+
+        mostraFeedback(
+            false,
+            pergunta.explicacao
+        );
+
     }
 
-    #pergunta {
-        font-size: 18px;
-    }
+
+    botaoProximo.classList.remove(
+        "escondido"
+    );
+
 }
+
+
+// =========================================
+// FEEDBACK
+// =========================================
+
+function mostraFeedback(
+    acertou,
+    explicacao
+) {
+
+    if (acertou) {
+
+        feedbackElemento.innerHTML = `
+            <strong>🎉 Muito bem!</strong>
+            <br>
+            Você acertou!
+            <br><br>
+            💡 ${explicacao}
+        `;
+
+    } else {
+
+        feedbackElemento.innerHTML = `
+            <strong>🤔 Quase!</strong>
+            <br>
+            A alternativa correta está destacada em verde.
+            <br><br>
+            💡 ${explicacao}
+        `;
+
+    }
+
+
+    feedbackElemento.classList.remove(
+        "escondido"
+    );
+
+}
+
+
+// =========================================
+// PRÓXIMA PERGUNTA
+// =========================================
+
+botaoProximo.addEventListener(
+    "click",
+    proximaPergunta
+);
+
+
+function proximaPergunta() {
+
+    perguntaAtual++;
+
+
+    if (
+        perguntaAtual >= perguntas.length
+    ) {
+
+        mostraResultado();
+
+    } else {
+
+        mostraPergunta();
+
+    }
+
+}
+
+
+// =========================================
+// RESULTADO
+// =========================================
+
+function mostraResultado() {
+
+    telaQuiz.classList.add(
+        "escondido"
+    );
+
+    telaResultado.classList.remove(
+        "escondido"
+    );
+
+
+    const total =
+        perguntas.length;
+
+
+    const erros =
+        total - pontuacao;
+
+
+    const porcentagem =
+        Math.round(
+            (pontuacao / total) * 100
+        );
+
+
+    // Atualiza números
+
+    pontuacaoFinal.textContent =
+        pontuacao;
+
+
+    acertosElemento.textContent =
+        pontuacao;
+
+
+    errosElemento.textContent =
+        erros;
+
+
+    porcentagemElemento.textContent =
+        `${porcentagem}%`;
+
+
+    // Atualiza mensagem
+
+    if (porcentagem === 100) {
+
+        emojiResultado.textContent = "🏆";
+
+        tituloResultado.textContent =
+            "Perfeito!";
+
+        mensagemResultado.textContent =
+            "Você dominou o desafio! Seu conhecimento sobre IA e programação está excelente.";
+
+    } else if (porcentagem >= 75) {
+
+        emojiResultado.textContent = "🚀";
+
+        tituloResultado.textContent =
+            "Excelente!";
+
+        mensagemResultado.textContent =
+            "Você teve um ótimo desempenho. Continue praticando e explorando novas possibilidades.";
+
+    } else if (porcentagem >= 50) {
+
+        emojiResultado.textContent = "💡";
+
+        tituloResultado.textContent =
+            "Muito bom!";
+
+        mensagemResultado.textContent =
+            "Você já possui uma boa base. Mais alguns desafios e seu conhecimento ficará ainda melhor.";
+
+    } else {
+
+        emojiResultado.textContent = "🌱";
+
+        tituloResultado.textContent =
+            "Continue aprendendo!";
+
+        mensagemResultado.textContent =
+            "Errar faz parte do aprendizado. Revise os conceitos e tente novamente.";
+
+    }
+
+
+    // Barra chega ao final
+
+    barraProgresso.style.width =
+        "100%";
+
+}
+
+
+// =========================================
+// REINICIAR
+// =========================================
+
+botaoReiniciar.addEventListener(
+    "click",
+    function () {
+
+        telaResultado.classList.add(
+            "escondido"
+        );
+
+        telaInicial.classList.remove(
+            "escondido"
+        );
+
+    }
+);
+
