@@ -1,189 +1,860 @@
-// Elementos do HTML
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
 
-const perguntaElemento = document.querySelector("#pergunta");
-const alternativasElemento = document.querySelector("#alternativas");
-const resultadoElemento = document.querySelector("#resultado");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+:root {
 
-// Lista de perguntas
+    --fundo: #070b17;
 
-const perguntas = [
+    --fundo-card: #111827;
 
-    {
-        pergunta: "Como você costuma usar a Inteligência Artificial no seu dia a dia?",
+    --card-secundario: #182235;
 
-        alternativas: [
-            "Para estudar e aprender coisas novas",
-            "Para trabalhar e organizar tarefas",
-            "Para criar textos, imagens ou ideias",
-            "Ainda não uso IA"
-        ]
-    },
+    --azul: #38bdf8;
 
-    {
-        pergunta: "Qual dessas atividades você gostaria que a IA ajudasse mais?",
+    --azul-escuro: #0284c7;
 
-        alternativas: [
-            "Estudos",
-            "Trabalho",
-            "Criatividade",
-            "Organização"
-        ]
-    },
+    --roxo: #8b5cf6;
 
-    {
-        pergunta: "Ao usar Inteligência Artificial, o que é mais importante?",
+    --verde: #22c55e;
 
-        alternativas: [
-            "Conferir as informações",
-            "Usar a IA para tudo",
-            "Nunca verificar os resultados",
-            "Compartilhar qualquer informação pessoal"
-        ]
-    },
+    --vermelho: #ef4444;
 
-    {
-        pergunta: "Qual é uma boa maneira de usar a IA?",
+    --branco: #f8fafc;
 
-        alternativas: [
-            "Como ferramenta para ajudar no aprendizado",
-            "Para substituir completamente o pensamento humano",
-            "Para tomar todas as decisões importantes",
-            "Para espalhar informações sem verificar"
-        ]
-    }
+    --cinza: #94a3b8;
 
-];
+    --borda: #263449;
 
-
-// Variável que controla a pergunta atual
-
-let perguntaAtual = 0;
-
-
-// Variável que armazena as escolhas
-
-let respostas = [];
-
-
-// Função responsável por mostrar a pergunta
-
-function mostraPergunta() {
-
-    // Verifica se chegamos ao final
-
-    if (perguntaAtual >= perguntas.length) {
-
-        mostraResultado();
-
-        return;
-    }
-
-
-    // Limpa o resultado anterior
-
-    resultadoElemento.innerHTML = "";
-
-
-    // Pega a pergunta atual
-
-    const pergunta = perguntas[perguntaAtual];
-
-
-    // Coloca o texto da pergunta na tela
-
-    perguntaElemento.textContent = pergunta.pergunta;
-
-
-    // Limpa os botões anteriores
-
-    alternativasElemento.innerHTML = "";
-
-
-    // Cria os botões das alternativas
-
-    for (let i = 0; i < pergunta.alternativas.length; i++) {
-
-        const botao = document.createElement("button");
-
-        botao.classList.add("botao-alternativa");
-
-        botao.textContent = pergunta.alternativas[i];
-
-
-        // Quando o botão for clicado
-
-        botao.addEventListener("click", function () {
-
-            selecionaResposta(i);
-
-        });
-
-
-        // Coloca o botão na página
-
-        alternativasElemento.appendChild(botao);
-    }
 }
 
 
-// Função responsável por registrar a resposta
+/* =========================================
+   BODY
+========================================= */
 
-function selecionaResposta(indice) {
+body {
 
-    respostas.push({
-        pergunta: perguntaAtual,
-        resposta: indice
-    });
+    min-height: 100vh;
 
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(56, 189, 248, 0.12),
+            transparent 30%
+        ),
 
-    // Vai para a próxima pergunta
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(139, 92, 246, 0.15),
+            transparent 30%
+        ),
 
-    perguntaAtual++;
+        var(--fundo);
 
+    color: var(--branco);
 
-    // Mostra a próxima pergunta
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
 
-    mostraPergunta();
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
 }
 
 
-// Função que mostra o resultado final
+/* =========================================
+   APP
+========================================= */
 
-function mostraResultado() {
+.app {
 
-    // Limpa a pergunta
+    width: 100%;
 
-    perguntaElemento.textContent = "";
+    max-width: 850px;
 
+    background: rgba(17, 24, 39, 0.95);
 
-    // Remove os botões
+    border: 1px solid var(--borda);
 
-    alternativasElemento.innerHTML = "";
+    border-radius: 28px;
 
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.5);
 
-    // Cria a mensagem final
+    overflow: hidden;
 
-    resultadoElemento.innerHTML = `
-        🎉 Parabéns! Você chegou ao final!
+    backdrop-filter: blur(15px);
 
-        <br><br>
-
-        A Inteligência Artificial pode ser uma grande aliada
-        nos estudos, no trabalho e na criatividade.
-
-        <br><br>
-
-        O mais importante é usar a IA com responsabilidade,
-        criatividade e senso crítico.
-
-        <br><br>
-
-        🤖 Continue aprendendo e construindo o futuro!
-    `;
 }
 
 
-// Inicia o programa
+/* =========================================
+   TELAS
+========================================= */
 
-mostraPergunta();
+.tela {
+
+    padding: 55px;
+
+}
+
+.escondido {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   TELA INICIAL
+========================================= */
+
+.tela-inicial {
+
+    text-align: center;
+
+}
+
+.icone {
+
+    width: 90px;
+
+    height: 90px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.2),
+            rgba(139, 92, 246, 0.2)
+        );
+
+    border: 1px solid rgba(56, 189, 248, 0.3);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 40px rgba(56, 189, 248, 0.15);
+
+}
+
+
+.tag {
+
+    display: inline-block;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(56, 189, 248, 0.1);
+
+    color: var(--azul);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+
+}
+
+
+h1 {
+
+    font-size: clamp(36px, 6vw, 62px);
+
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+
+}
+
+
+h1 span {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--azul),
+            var(--roxo)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+.descricao {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    color: var(--cinza);
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+.informacoes {
+
+    margin: 40px auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 25px;
+
+    background: var(--card-secundario);
+
+    border-radius: 18px;
+
+    max-width: 600px;
+
+}
+
+
+.info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.info strong {
+
+    font-size: 22px;
+
+    color: var(--azul);
+
+}
+
+
+.info span {
+
+    font-size: 12px;
+
+    color: var(--cinza);
+
+}
+
+
+.linha {
+
+    width: 1px;
+
+    height: 35px;
+
+    background: var(--borda);
+
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.botao {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 16px 25px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+}
+
+
+.principal {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--azul-escuro),
+            var(--roxo)
+        );
+
+    box-shadow:
+        0 10px 25px rgba(56, 189, 248, 0.2);
+
+}
+
+
+.principal:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(56, 189, 248, 0.3);
+
+}
+
+
+.principal:active {
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================
+   CABEÇALHO DO QUIZ
+========================================= */
+
+.cabecalho {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.mini-titulo {
+
+    color: var(--azul);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+.cabecalho h2 {
+
+    margin-top: 5px;
+
+    font-size: 24px;
+
+}
+
+
+.pontuacao {
+
+    padding: 10px 16px;
+
+    background: var(--card-secundario);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================
+   PROGRESSO
+========================================= */
+
+.progresso-container {
+
+    width: 100%;
+
+    height: 8px;
+
+    background: #253044;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+
+.barra-progresso {
+
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--azul),
+            var(--roxo)
+        );
+
+    border-radius: 20px;
+
+    transition: width 0.5s;
+
+}
+
+
+.contador {
+
+    margin-top: 10px;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+    text-align: right;
+
+}
+
+
+/* =========================================
+   PERGUNTA
+========================================= */
+
+.pergunta-container {
+
+    margin: 45px 0 30px;
+
+}
+
+
+.numero-circulo {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--azul),
+            var(--roxo)
+        );
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+}
+
+
+.pergunta-container h3 {
+
+    font-size: clamp(24px, 4vw, 32px);
+
+    line-height: 1.4;
+
+}
+
+
+/* =========================================
+   ALTERNATIVAS
+========================================= */
+
+.alternativas {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+.alternativa {
+
+    position: relative;
+
+    min-height: 80px;
+
+    padding: 20px;
+
+    text-align: left;
+
+    border-radius: 15px;
+
+    border: 1px solid var(--borda);
+
+    background: var(--card-secundario);
+
+    color: var(--branco);
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+    font-size: 15px;
+
+}
+
+
+.alternativa:hover {
+
+    border-color: var(--azul);
+
+    transform: translateY(-3px);
+
+    background: #1d2a40;
+
+}
+
+
+.alternativa .letra {
+
+    display: inline-flex;
+
+    width: 32px;
+
+    height: 32px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-right: 12px;
+
+    border-radius: 9px;
+
+    background: #263449;
+
+    color: var(--azul);
+
+    font-weight: bold;
+
+}
+
+
+.alternativa.correta {
+
+    border-color: var(--verde);
+
+    background:
+        rgba(34, 197, 94, 0.12);
+
+}
+
+
+.alternativa.correta .letra {
+
+    background: var(--verde);
+
+    color: white;
+
+}
+
+
+.alternativa.errada {
+
+    border-color: var(--vermelho);
+
+    background:
+        rgba(239, 68, 68, 0.12);
+
+}
+
+
+.alternativa.errada .letra {
+
+    background: var(--vermelho);
+
+    color: white;
+
+}
+
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+.feedback {
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    background: var(--card-secundario);
+
+    color: var(--cinza);
+
+    line-height: 1.6;
+
+}
+
+
+.feedback strong {
+
+    color: var(--branco);
+
+}
+
+
+/* =========================================
+   BOTÃO PRÓXIMO
+========================================= */
+
+#botao-proximo {
+
+    margin-top: 25px;
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   RESULTADO
+========================================= */
+
+.tela-resultado {
+
+    text-align: center;
+
+}
+
+
+.emoji-resultado {
+
+    font-size: 70px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.tela-resultado h1 {
+
+    font-size: 45px;
+
+    margin-top: 5px;
+
+}
+
+
+.tela-resultado p {
+
+    color: var(--cinza);
+
+    line-height: 1.7;
+
+}
+
+
+.resultado-card {
+
+    margin: 35px auto;
+
+    padding: 30px;
+
+    max-width: 300px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.1),
+            rgba(139, 92, 246, 0.1)
+        );
+
+    border: 1px solid var(--borda);
+
+}
+
+
+.resultado-numero {
+
+    font-size: 60px;
+
+    font-weight: bold;
+
+    color: var(--azul);
+
+}
+
+
+.resultado-numero small {
+
+    font-size: 25px;
+
+    color: var(--cinza);
+
+}
+
+
+/* =========================================
+   ESTATÍSTICAS
+========================================= */
+
+.estatisticas {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+}
+
+
+.estatisticas div {
+
+    padding: 20px;
+
+    background: var(--card-secundario);
+
+    border-radius: 15px;
+
+}
+
+
+.estatisticas strong {
+
+    display: block;
+
+    color: var(--branco);
+
+    font-size: 25px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.estatisticas span {
+
+    font-size: 12px;
+
+    color: var(--cinza);
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    margin-top: 20px;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+
+        padding: 15px;
+
+    }
+
+
+    .tela {
+
+        padding: 30px 20px;
+
+    }
+
+
+    .informacoes {
+
+        gap: 15px;
+
+    }
+
+
+    .alternativas {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .estatisticas {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .cabecalho h2 {
+
+        font-size: 20px;
+
+    }
+
+}
